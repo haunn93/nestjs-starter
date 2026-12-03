@@ -1,9 +1,9 @@
 version: '2.3'
 
 services:
-  postgres_14:
+  postgres:
     image: postgres:14
-    container_name: postgres_14
+    container_name: postgres
     command: ['postgres', '-c', 'log_statement=all']
     restart: always
     environment:
@@ -11,12 +11,6 @@ services:
       - POSTGRES_USER=postgres
       - POSTGRES_DB=nest
     ports:
-      - 5439:5432
+      - 5432:5432
     volumes:
       - ./data:/var/lib/postgresql/data
-    networks:
-      - postgres_14
-networks:
-  postgres_14:
-    name: nest_networks
-    external: true

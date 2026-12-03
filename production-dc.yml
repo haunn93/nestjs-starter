@@ -10,7 +10,7 @@ services:
     env_file:
       - ./.env
     depends_on:
-      - postgres_14
+      - postgres
       - redis
     networks:
       - nest_networks
@@ -31,7 +31,7 @@ services:
     networks:
       - nest_networks
 
-  postgres_14:
+  postgres:
     image: postgres:14
     container_name: nest_postgres
     command: ['postgres', '-c', 'log_statement=all']

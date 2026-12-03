@@ -7,6 +7,8 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
   constructor(private configService: ConfigService) {}
 
   createTypeOrmOptions(): TypeOrmModuleOptions {
+    console.log('🚀 ~ file: typeorm-config.service.ts:8 ~ TypeOrmConfigService ~ configService:', this.configService);
+
     return {
       type: this.configService.get('db.type'),
       host: this.configService.get('db.host'),

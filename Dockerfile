@@ -1,6 +1,8 @@
-FROM node:16.18.1 as production
+FROM node:18.18.2 as production
 
 ENV NODE_ENV=production
+
+RUN npm install -g @nestjs/cli
 
 WORKDIR /usr/src/app
 
